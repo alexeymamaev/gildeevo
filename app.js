@@ -10,13 +10,17 @@ const img = n => '<img loading="lazy" src="'+src(n,true)+'" alt="'+photos[n][1]+
 const arrow = '<svg><use href="#arr"/></svg>';
 const num = n => String(n+1).padStart(2,'0');
 const hero = [0,1,2,3];
+const cover = $('#cover img');
+const gardenCover = {srcset:cover.srcset, src:cover.src, alt:cover.alt};
 const gallery = $('#gallery'), contact=$('#contact'), flight=$('#flight');
 let current=0, view=0;
 const move=(direction) => {
  view=(view+direction+hero.length)%hero.length;
- const cover=$('#cover img'), n=hero[view];
- cover.srcset=src(n,true)+' 780w, '+src(n)+' 1920w';
- cover.src=src(n); cover.alt=photos[n][1];
+ const n=hero[view];
+ $('.hero-visual').classList.toggle('retouched',n===0);
+ Object.assign(cover,n===0 ? gardenCover : {
+  srcset:src(n,true)+' 780w, '+src(n)+' 1920w', src:src(n), alt:photos[n][1]
+ });
  $('#position').textContent=num(view)+' / 04';
 };
 $('#tiles').innerHTML=[[5,'Внутри дома'],[2,'Сад и участок'],[3,'Аллея у леса']].map(([n,t])=>
